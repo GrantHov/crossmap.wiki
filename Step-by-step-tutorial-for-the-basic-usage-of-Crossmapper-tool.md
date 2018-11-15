@@ -1,1 +1,0 @@
-In this tutorial we will guide the user of Crossmapper through of the basic steps of the analysis starting from the software installation to interpretation of the obtained results.
