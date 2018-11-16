@@ -53,8 +53,16 @@ For this tutorial we will use an example of ....
 As stated above, Crossmapped can simulate two types of data - DNA and RNA, and in this example we will simulate reads from transcriptomes.
 
 RNA - simulate reads from transcriptome,
+
 -a - list the reference genomes separated by whitespaces. In our case we use two genomes, but in Crossmapper can handle any number of input reference genomes.
+
 -g - list the corresponding annotation files in gtf or gff formats separated by whitespace. If RNA option is used, -g is a required argument. Note that the order of reference genomes and annotations must be the same. By default, gff format will be converted to gtf using `gffred` utility.
+
+-r - mutation rate. This float number is a mutation rate based on which `wgsim` simulator adds variation to the reads.
+
+-C - coverage. `Wgsim` simulator as it is allows to specify the number of reads to simulate from the reference with -N option. In Crossmapper, alongside with -N option (not used here), we have implemented -C option, which stands for coverage. Using this option `wgsim` will simulate a number of reads to reach the specified genome/transcriptome coverage. Note that -N and -C options are mutually exclusive since they depend on each other. Please see the help page of Crossmap to see how the coverage is calculated.
+
+
 
 
 
