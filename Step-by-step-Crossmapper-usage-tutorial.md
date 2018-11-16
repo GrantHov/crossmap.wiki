@@ -47,7 +47,7 @@ which should print the help page of the package.
 For this tutorial we will use an example of ....
 
 
-`crossmaper.py RNA -a genome1.fasta genome2.fasta -g anot1.gff anot2.gff -r 0.01 -C 30 10 -rlen 25,50,75 -rlay SE -o out_dir -t 8 -max_mismatch 5`
+`crossmaper.py RNA -a genome1.fasta genome2.fasta -g anot1.gff anot2.gff -r 0.01 -C 30 10 -rlen 50,75,100 -rlay SE -o out_dir -t 8 -max_mismatch 5`
 
 
 As stated above, Crossmapped can simulate two types of data - DNA and RNA, and in this example we will simulate reads from transcriptomes.
@@ -60,10 +60,11 @@ RNA - simulate reads from transcriptome,
 
 -r - mutation rate. This float number is a mutation rate based on which `wgsim` simulator adds variation to the reads.
 
--C - coverage. `Wgsim` simulator as it is allows to specify the number of reads to simulate from the reference with -N option. In Crossmapper, alongside with -N option (not used here), we have implemented -C option, which stands for coverage. Using this option `wgsim` will simulate a number of reads to reach the specified genome/transcriptome coverage. Note that -N and -C options are mutually exclusive since they depend on each other. Please see the help page of Crossmap to see how the coverage is calculated.
+-C - coverage. `Wgsim` simulator as it is allows to specify the number of reads to simulate from the reference with -N option. In Crossmapper, alongside with -N (not used here), we have implemented -C option, which stands for coverage. Using this option `wgsim` will simulate a number of reads to reach the specified genome/transcriptome coverage. Note that -N and -C options are mutually exclusive since they depend on each other. Please see the help page of Crossmap to see how the coverage is calculated. Whitespace separated list of coverages will correspond to the list of reference genomes.
 
+-rlen - read length to simulate. Using -rlen option a user can specify which length of the reads has to be simulated. This is one of the key options in Crossmapper since it allows to simulate several different read lengths simultaneously and then compare how the rate of ermaps changes based on it. In this case we will perform the whole analysis using three different read lengths - 50, 75 and 100. Note that in this case the values have to be separate by coma. Also note that we have limited the possible read lengths to the ones available for Illumina machines to make the workflow more realistic. The list of possible read lengths is available in the Crossmapper help page.
 
-
+### Unify whitespace spelling
 
 
 
