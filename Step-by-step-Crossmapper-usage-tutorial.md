@@ -2,24 +2,6 @@ Welcome to the Crossmapper wiki!
 
 In this tutorial we will guide the user of Crossmapper through the basic steps of the analysis starting from the software installation up to interpretation of obtained results.
 
-Installation of the Crossmapper can be achieved by using Anaconda environment manager. The user is only required to have Anaconda installed (see the manual for Anaconda or Miniconda installation steps), which will efficiently manage all dependencies required for Crossmapper. Our pipeline is available as a command-line tool for Linux and MacOS operating systems. Crossmapper is written in python 3.6, hence we highly recommend our users to run it in a separate environment with python 3.6 or later to avoid potential syntax conflicts with previous python versions.
-
-Once Anaconda is set up, the user can install Crossmapped simply by:
-
-`conda create -n crossmapper python=3.6`
-
-`source activate crossmapper`
-
-`conda install -c bioconda crossmapper`
-
-The fist two steps are optional if python3.6 is already used.
-To check if the installation was successful, simply type
-
-`crossmapper -h`
-
-which should print the help page of the package.
-
-
 The workflow of Crossmapper is illustrated in the scheme below.
 
 The Crossmapper pipeline consists of three major steps:
@@ -42,6 +24,30 @@ Usage case.
 There are numerous scenarios where Crossmapper can be used. For example, today dual RNAseq experiments became an important and widely used technique for studying host-pathogen or cohabitant species interactions. In dual RNAseq, RNA from both species usually is extracted in one step, thus the sample contains the mixture of RNA originating from two organisms. In this case, the experimentator solely assumes that it would be possible to separate the reads of two organisms using the mapping. However, even in case of human-salmonella interaction studies, around 1.5% of total reads could be multimapped ermpas, without taking into consideration uniquely mapped ermaps [https://link.springer.com/protocol/10.1007%2F978-1-4939-7634-8_4]. A similar or more extreme situation could happen when analyzing more closely related species, for example yeast or bacterial communities. Obviously, in this cases high rates of ermaps can bias any downstream analysis, while the experimentator would not notice it. To address the issue before doing any sequencing experiments, Crossmapper can assess the ermap rates using different combinations of sequencing parameters, allowing the researches optimize their experimental design.  
 Another situation when Crossmapper can be applied is when dealing with large sequencing project or seqeuncing facilities, where many species and samples have to be analyses. While the costs of sequencing are continuously dropping, the cost of library preparation could become a bottleneck for large projects. In this situtaion to save resource on library preparation, sequencing facility can combine the DNA or RNA samples form different species together and seqeunce them as one sample. With Crossmapper, that situtation can be assessed and the most optimal sequencing parameters can be decided in advance.
 
+
+
+Installation of the Crossmapper can be achieved by using Anaconda environment manager. The user is only required to have Anaconda installed (see the manual for Anaconda or Miniconda installation steps), which will efficiently manage all dependencies required for Crossmapper. Our pipeline is available as a command-line tool for Linux and MacOS operating systems. Crossmapper is written in python 3.6, hence we highly recommend our users to run it in a separate environment with python 3.6 or later to avoid potential syntax conflicts with previous python versions.
+
+Once Anaconda is set up, the user can install Crossmapper simply by:
+
+`conda create -n crossmapper python=3.6`
+
+`source activate crossmapper`
+
+`conda install -c bioconda crossmapper`
+
+The fist two steps are optional if python3.6 is already used.
+To check if the installation was successful, simply type
+
+`crossmapper -h`
+
+which should print the help page of the package.
+
+
+For this tutorial we will use an example of ....
+
+
+crossmaper.py RNA -a genome1.fasta genome2.fasta -g anot1.gff anot2.gff -r 0.01 -C 30 10 -rlen 25,50,75 -rlay SE -o out_dir -t 8 -max_mismatch 5  
 
 
 
