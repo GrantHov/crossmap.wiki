@@ -64,6 +64,10 @@ RNA - simulate reads from transcriptome,
 
 -rlen - read length to simulate. Using -rlen option a user can specify which length of the reads has to be simulated. This is one of the key options in Crossmapper since it allows to simulate several different read lengths simultaneously and then compare how the rate of ermaps changes based on it. In this case we will perform the whole analysis using three different read lengths - 50, 75 and 100. Note that in this case the values have to be separate by coma. Also note that we have limited the possible read lengths to the ones available for Illumina machines to make the workflow more realistic. The list of possible read lengths is available in the Crossmapper help page.
 
+
+-rlay - read layout. This parameter specifies whether to simulate single-end (SE), paired-end (PE) or both types (both) of data. If the latter is specified, for each read length Crossmapper will simulate both single and paired end data, which doubles the possible combinations of experimental designs for further assessment.
+
+
 ### Unify whitespace spelling
 
 
