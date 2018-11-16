@@ -70,6 +70,8 @@ RNA - simulate reads from transcriptome.
 -o - specifies the output directory where all the produced files will be stored.
 
 -t - number of threads used for parallelizable steps, which include genome index generation, mapping and bam file sorting.
+
+-max_mismatch - this parameter is specific for the STAR mapper, and it defines the maximum number of base mismatches in the read alignment after which the read will be counted as unmapped. Lower the number higher the stringency of mapping is, which on the other hand might result in a substantial number of unmapped reads.
 ### Unify whitespace spelling
 
 
