@@ -24,15 +24,18 @@ The workflow of Crossmapper is illustrated in the scheme below.
 
 The Crossmapper pipeline consists of three major steps:
 1. Read simulation from two or more reference genomes/transcriptomes;
-2. Mapping of simulated read back to the concatenated reference sequences;
+2. Data merging and mapping of simulated reads back to concatenated reference genomes;
 3. Cross-mapping quantification and plotting.
 
+Overall description of the main steps.
 
 Read simulation in Crossmapper is performed using `wgsim` software. With standard parameters it simulates 10 mln 2x100 bp reads under 3 minutes for the primary genome assembly of human genome GRCh38, and under 1 min for _Saccharomyces cerevisiae_ genome.
 
 Crossmapper allows the user to simulate two types of data - reads from the complete genome (DNAseq, `DNA` option) and reads from the transcriptome (RNAseq,`RNA` option). In the latter case a user should specify the gtf/gff file for the corresponding genome and Crossmapper will automatically extract the transcirptome using `gffread` utility, simulating the reads from the transcriptome. In principle, using this approach a user can simulate data from any part of the genome (e.g. 16sRNA for metagenomic studies, lncRNA annotations, etc) by feeding the Crossmapper an annotation file with regions of interest.
 
-When simulation step is finished, Crossmapper performs the merging steps, which concatenates the genomes/transcriptomes and fastq file of studies organisms together. After the merging step, Crossmapper will perform read mapping  of the concatenated fastq file to concatenated genome file. Depending on what kind of data was simulated, the software will use either BWA (with MEM algorithm) or STAR for mapping DNAseq and RNAseq data, respectively. 
+When simulation step is finished, Crossmapper performs the merging step, which concatenates the genomes and fastq files of studied organisms together. After the merging step, Crossmapper will perform read mapping  of the concatenated fastq file to concatenated genome file. Depending on what kind of data was simulated, the software will use either BWA (with MEM algorithm) or STAR for mapping DNAseq and RNAseq data, respectively. The final output `.bam` file will contain the alignments of reads from all studies organisms mapped to the reference genomes of all organisms, and since we know in advance from which genome each read has originated, the Crossmapper will be able to calculate the rate of erroneous mapping to wrong reference genomes.  
+
+
 
 
 
