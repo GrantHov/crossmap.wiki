@@ -13,6 +13,12 @@ Once Anaconda is set up, the user can install Crossmapped simply by:
 `conda install -c bioconda crossmapper`
 
 The fist two steps are optional if python3.6 is already used.
+To check if the installation was successful, simply type
+
+`crossmapper -h`
+
+which should print the help page of the package.
+
 
 The workflow of Crossmapper is illustrated in the scheme below.
 
