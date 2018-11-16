@@ -35,7 +35,8 @@ Crossmapper allows the user to simulate two types of data - reads from the compl
 
 When simulation step is finished, Crossmapper performs the merging step, which concatenates the genomes and fastq files of studied organisms together. After the merging step, Crossmapper will perform read mapping  of the concatenated fastq file to concatenated genome file. Depending on what kind of data was simulated, the software will use either BWA (with MEM algorithm) or STAR for mapping DNAseq and RNAseq data, respectively. The final output `.bam` file will contain the alignments of reads from all studies organisms mapped to the reference genomes of all organisms. 
 
-Considering that `wgsim` keeps track of information from which genome and which exact location each read has originated, the Crossmapper is be able to calculate the rate of erroneous mappings, i.e. the reads that originated from one genome but map to another genome/s. This step of erroneous mapping (ermap) quantification is implemented in a custom python script. There could be different types of ermaps, which we will describe in more details further in our tutorial.  
+Considering that `wgsim` keeps track of information from which genome and which exact location each read has originated, the Crossmapper is be able to calculate the rate of erroneous mappings, i.e. the reads that originated from one genome but map to another genome/s. This step of erroneous mapping (ermap) quantification is implemented in a custom python script. There could be different types of ermaps, which we will describe in more details further in our tutorial. After the ermap quantification and depending on input parameters, Crossmap will produce several plots to summarize the ermap rates and help the user to decide the optimal configuration of the experimental setup to minimizing the ermap rates.
+
 
 
 
