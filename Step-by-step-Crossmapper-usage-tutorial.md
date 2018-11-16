@@ -53,7 +53,8 @@ For this tutorial we will use an example of ....
 As stated above, Crossmapped can simulate two types of data - DNA and RNA, and in this example we will simulate reads from transcriptomes.
 
 RNA - simulate reads from transcriptome,
--a - list the reference genome separated by whitespaces. In our case we use two genome, but in Crossmap can handle any number of input reference genomes.
+-a - list the reference genomes separated by whitespaces. In our case we use two genomes, but in Crossmapper can handle any number of input reference genomes.
+-g - list the corresponding annotation files in gtf or gff formats separated by whitespace. If RNA option is used, -g is a required argument. Note that the order of reference genomes and annotations must be the same. By default, gff format will be converted to gtf using `gffred` utility.
 
 
 
