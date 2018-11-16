@@ -39,7 +39,7 @@ Considering that `wgsim` keeps track of information from which genome and which 
 
 Usage case.
 
-There are numerous scenarios where Crossmapper can be used. For example, today dual RNAseq experiments became an important and widely used technique for studying host-pathogen or cohabitant species interactions. In dual RNAseq, RNA from both species usually is extracted in one step, thus the sample contains the mixture of RNA originating from two organisms. In this case, the experimentator solely assumes that it would be possible to separate the reads of two organisms using the mapping. However, even in case of human-bacteria studies, bacterial and human genomes are extremely different, mapping can effectively solve the issue.
+There are numerous scenarios where Crossmapper can be used. For example, today dual RNAseq experiments became an important and widely used technique for studying host-pathogen or cohabitant species interactions. In dual RNAseq, RNA from both species usually is extracted in one step, thus the sample contains the mixture of RNA originating from two organisms. In this case, the experimentator solely assumes that it would be possible to separate the reads of two organisms using the mapping. However, even in case of human-salmonella interaction studies, around 1.5% of total reads could be multimapped ermpas, without taking into consideration uniquely mapped ermaps [https://link.springer.com/protocol/10.1007%2F978-1-4939-7634-8_4]. A similar or more extreme situation could happen when analyzing more closely related species, for example yeast or bacterial communities. Obviously, in this situations high rates of ermaps can bias any downstream analysis.  
 
 
 
