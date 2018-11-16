@@ -50,6 +50,13 @@ For this tutorial we will use an example of ....
 `crossmaper.py RNA -a genome1.fasta genome2.fasta -g anot1.gff anot2.gff -r 0.01 -C 30 10 -rlen 25,50,75 -rlay SE -o out_dir -t 8 -max_mismatch 5`
 
 
+As stated above, Crossmapped can simulate two types of data - DNA and RNA, and in this example we will simulate reads from transcriptomes.
+
+RNA - simulate reads from transcriptome,
+-a - list the reference genome separated by whitespaces. In our case we use two genome, but in Crossmap can handle any number of input reference genomes.
+
+
+
 
 
 
