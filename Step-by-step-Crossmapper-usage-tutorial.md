@@ -30,6 +30,7 @@ The Crossmapper pipeline consists of three major steps:
 
 Read simulation in Crossmapper is performed using wgsim software, a utility of samtools package. With standard parameters it simulates 10 mln 2x100 bp reads under 3 minutes for the primary genome assembly of human genome GRCh38.
 
+Crossmapped allows the user to simulate two types of data - reads from the total genome (DNAseq) and reads from the transcriptome (RNAseq). In the latter case the user should specify the gtf/gff file for the corresponding genome. In this case Crossmapped will automatically extract the transcirptome using the genome and annotation file using gffread utility and will simulate the reads from the transcriptome.
 
 
 
