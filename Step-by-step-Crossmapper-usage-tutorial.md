@@ -30,11 +30,16 @@ Installation of the Crossmapper can be achieved by using Anaconda environment ma
 
 Once Anaconda is set up, the user can install Crossmapper simply by:
 
-`conda create -n crossmapper python=3.6`
+```shell
+## create environment for python 3.6 or later 
+conda create -n py36 python=3.6
+ 
+## activate the new environment 
+source activate py36
 
-`source activate crossmapper`
-
-`conda install -c bioconda crossmapper`
+## install crossmapper
+conda install -c bioconda crossmapper
+```
 
 The fist two steps are optional if python3.6 is already used.
 To check if the installation was successful, simply type
