@@ -83,7 +83,7 @@ OUTPUT files
 Running the above mentioned command will extract the transcriptomes from genomes, simulate 50, 75 and 100 bp single end reads. For each lenght the number of reads will reach 30X and 10X coverage for corresponding genomes. Then Crossmapper will concatenate corresponding files, will generate genome index for STAR and will map all combinations of reads to the genome index. Then it will calculate the proportions of ermaps and based on that will generate a plot of ermap rates depending on read length. Let's inspect the output files generate by Crossmapper.
 
 
-*.fastq files - fastq files produced by wgsim. The header of each file has the following format:                                           contigName_readStart_readEnd_2{nErr:nSub:nInd}_readIdx\mate,
+*.fastq files - fastq files produced by wgsim. The header of each file has the following format:                                           contigName_readStart_readEnd_2{nErr:nSub:nInd}_readIdx\nMate,
 
 where
 contigName - is the name of the cromosome/contig/transcript/fasta entry form which the read was originated,
@@ -91,6 +91,9 @@ readStart - the genomic coordinate of the first base of the first mate
 readEnd - the genomic coordinate of the last base of the second mate
 nErr:nSub:nInd - number of seqeuncing errors, mutations and indels, respectively, for each mate
 readIdx - the alphanumeric index of each mate
+nMate - the number of each mate, 1 or 2.
+
+For example, the read Ca22chr1A_C_albicans_SC5314_1127892_1128091_0:0:0_3:0:0_2e/1 was simulated from chromosome Ca22chr1A_C_albicans_SC5314 from coordinate 1127892 to 1128091, its second mate has 3 sequencing errors, its unique index is 2e and this is the mate 1 from the read pair.
 
 
 
