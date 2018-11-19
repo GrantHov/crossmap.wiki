@@ -78,7 +78,9 @@ RNA - simulate reads from transcriptome.
 
 -max_mismatch - this parameter is specific for the STAR mapper, and it defines the maximum number of base mismatches in the read alignment after which the read will be counted as unmapped. Lower the number higher the stringency of mapping is, which on the other hand might result in a substantial number of unmapped reads.
 ### Unify whitespace spelling
+OUTPUT files
 
+Running the above mentioned command will extract the transcriptomes from genomes, simulate 50, 75 and 100 bp single end reads. For each lenght the number of reads will reach 30X and 10X coverage for corresponding genomes. Then Crossmapper will concatenate corresponding files, will generate genome index for STAR and will map all combinations of reads to the genome index. Then it will calculate the proportions of ermaps and based on that will generate a plot of ermap rates depending on read length. Let's inspect the output files generate by Crossmapper.
 
 
 
