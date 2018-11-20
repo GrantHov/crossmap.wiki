@@ -107,4 +107,5 @@ For each read length and layout it contains the summary statistics of read mappi
 First, it lists the number of Total reads, Uniquely mapped reads, Multimapped reads and Unmapped reads. In this report each read of a pair is counted as one read.
 Then the report file provides a table of read mapping statistics for each input species. The table is devided into two sectios - Correctly and Incorrectly mapped reads. Correctly mapped reads refer to reads that originate and map on the same genome regardless of their mapping position, e.g. even if the reads has orginated on chromosome 1 but mapped to chromosome 2 of the same species, it is counted as correctly mapped. Correctly mapped reads are subdivided into uniquelly mapped and multimapped.
 Incorrectly mapped reads are those that originate on one species, but map to another either in a unique or multimapped manner, in other words incorrectly mapped read has at least one alignment in a different species.
-
+Hence, the category of Incorrectly mapped reads is subdivided into uniquely crossmapped and multi-crossmapped reads.
+After this table, the report file provides matrixes of statistics of three mapping categories: Uniquelly crossmapped reads, Multi-crossmapped reads and total Crossmapped reads.
