@@ -9,6 +9,10 @@ The Crossmapper pipeline consists of three major steps:
 2. Data merging and mapping of simulated reads back to concatenated reference genomes;
 3. Cross-mapping quantification and plotting.
 
+![](https://ibb.co/n5UznA)
+
+
+
 Overall description of the main steps.
 
 Read simulation in Crossmapper is performed using `wgsim` software. With standard parameters it simulates 10 mln 2x100 bp reads under 3 minutes for the primary genome assembly of human genome GRCh38, and under 1 min for _Saccharomyces cerevisiae_ genome.
