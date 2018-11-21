@@ -4,7 +4,7 @@ In this tutorial we will guide the user of Crossmapper through the basic steps o
 
 The workflow of Crossmapper is illustrated in the scheme below.
 
-The Crossmapper pipeline consists of three major steps:
+The Crossmapper pipeline consists of three major steps (more details in the scheme below):
 1. Read simulation from two or more reference genomes/transcriptomes;
 2. Data merging and mapping of simulated reads back to concatenated reference genomes;
 3. Cross-mapping quantification and plotting.
