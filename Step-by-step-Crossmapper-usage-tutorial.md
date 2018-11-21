@@ -9,8 +9,7 @@ The Crossmapper pipeline consists of three major steps:
 2. Data merging and mapping of simulated reads back to concatenated reference genomes;
 3. Cross-mapping quantification and plotting.
 
-![](https://ibb.co/n5UznA)
-
+![](https://image.ibb.co/kHSVuq/crossmapper.png)
 
 
 Overall description of the main steps.
