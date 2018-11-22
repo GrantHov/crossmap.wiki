@@ -16,9 +16,9 @@ More broadly, the Crossmapper pipeline consists of three major steps:
 3. Cross-mapping quantification and plotting.
 
 
-###Overall description of the main steps
+### Overall description of the main steps
 
-####Read simulation
+#### Read simulation
 
 Read simulation in Crossmapper is performed using `wgsim` software. With standard parameters it simulates 10 mln 2x100 bp reads under 3 minutes for the primary genome assembly of human genome GRCh38, and under 1 min for _Saccharomyces cerevisiae_ genome.
 
@@ -28,11 +28,11 @@ Crossmapper allows the user to simulate two types of data - reads from the compl
 
 When simulation step is finished, Crossmapper performs the merging step, which concatenates the genomes and fastq files of studied organisms together. After the merging step, Crossmapper will perform read mapping  of the concatenated fastq file to concatenated genome file. Depending on what kind of data was simulated, the software will use either `BWA` (with `MEM` algorithm) or `STAR` for mapping DNAseq and RNAseq data, respectively. The final output `.bam` file will contain the alignments of reads from all studied organisms mapped to the reference genomes of all organisms. 
 
-### Quantification and plotting
+#### Quantification and plotting
 
 Considering that `wgsim` keeps track of information from which genome and which exact location each read has originated, the Crossmapper is able to calculate the rate of erroneous mappings (ermaps), i.e. the reads that originated from one genome but map to another genome/s. This step of ermap quantification is implemented in a custom python script. There could be different types of ermaps, which we will describe in more details further in our tutorial. After the ermap quantification and depending on input parameters, Crossmapper will produce several plots to summarize the ermap rates and help the user to decide the optimal configuration of the experimental setup  minimizing the ermap rates.
 
-### Usage case.
+### Usage case
 
 #### Rationale
 
@@ -85,21 +85,22 @@ As stated above, Crossmapper can simulate two types of data - DNA and RNA, and i
 
 `-r` - mutation rate. This float number is a mutation rate based on which `wgsim` simulator adds variation to the reads. The user can use higher numbers if there is a prior knowledge that the reference genome and the sequenced data are not very similar, i.e. a different strain from the reference genome. 
 
-`-C` - coverage. `Wgsim` simulator allows to specify the number of reads to simulate from the reference with `-N` option. In Crossmapper, alongside with -N (not used here), we have implemented -C option, which stands for coverage. Using this option `wgsim` will simulate enough number of reads to reach the specified genome/transcriptome coverage. Note that -N and -C options are mutually exclusive since they can be derived from each other. Please use the help page of Crossmapper to see how the coverage is calculated. Whitespace separated list of coverages will correspond to the list of reference genomes.
+`-C` - coverage. `Wgsim` simulator allows to specify the number of reads to simulate from the reference with `-N` option. In Crossmapper, alongside with `-N` (not used here), we have implemented `-C` option, which stands for coverage. Using this option `wgsim` will simulate enough number of reads to reach the specified genome/transcriptome coverage. Note that `-N` and `-C` are mutually exclusive since they can be derived from each other. Please use the help page of Crossmapper to see how the coverage is calculated. Whitespace separated list of coverages will correspond to the list of reference genomes.
 
--rlen - read length to simulate. Using -rlen option a user can specify which length of the reads has to be simulated. This is one of the key options in Crossmapper since it allows to simulate several different read lengths in one software run and then compare how the rate of ermaps changes based on it. In this case, we will perform the whole analysis using three different read lengths - 50, 75 and 100. Note, that in this case the values have to be separate by coma. Also note that we have limited the possible read lengths to the ones available for Illumina machines to make the workflow more realistic. The list of possible read lengths is available in the Crossmapper help page.
+`-rlen` - read length to simulate. Using `-rlen` option a user can specify which length of the reads has to be simulated. This is one of the key options in Crossmapper since it allows to simulate several different read lengths in one run and then compare how the rates of ermaps change based on it. In this case, we will perform the whole analysis using three different read lengths - 50, 75 and 100. Note, that in this case the values have to be separate by coma. Also note that we have limited the possible read lengths to the ones available for Illumina machines to make the workflow more realistic. The list of possible read lengths is available in the Crossmapper help page.
 
--rlay - read layout. This parameter specifies whether to simulate single-end (SE), paired-end (PE) or both types (both) of data. If the latter is specified, for each read length Crossmapper will simulate both single- and paired end data, which doubles the possible combinations of experimental designs for further assessment.
+`-rlay` - read layout. This parameter specifies whether to simulate single-end (SE), paired-end (PE) or both types (both) of data. If the latter is specified, for each read length Crossmapper will simulate both single- and paired end data, which doubles the possible combinations of experimental designs for further assessment.
 
--o - specifies the output directory where all the produced files will be stored.
+`-o` - specifies the output directory where all the files will be produced and stored.
 
--t - number of threads used for parallelizable steps, which include genome index generation, mapping and bam file sorting.
+`-t` - number of threads used for parallelizable steps, which include genome index generation, mapping and bam file sorting.
 
--max_mismatch - this parameter is specific for the STAR mapper, and it defines the maximum number of base mismatches in the read alignment after which the read will be counted as unmapped. Lower the number higher the stringency of mapping is, which on the other hand might result in a substantial number of unmapped reads.
-### Unify whitespace spelling
-OUTPUT files
+`-max_mismatch` - this parameter is specific for the STAR mapper, and it defines the maximum number of base mismatches in the read alignment after which the read will be counted as unmapped. Lower the number higher the stringency of mapping is, which on the other hand can result in a substantial number of unmapped reads.
 
-Running the above mentioned command will extract the transcriptomes from genomes, simulate 50, 75 and 100 bp single end reads. For each lenght the number of reads will reach 30X and 10X coverage for corresponding genomes. Then Crossmapper will concatenate corresponding files, will generate genome index for STAR and will map all combinations of reads to the genome index. Then it will calculate the proportions of ermaps and based on that will generate a plot of ermap rates depending on read length. Let's inspect the output files generate by Crossmapper.
+
+### Output files
+
+Running the above mentioned command will extract the transcriptomes from genomes, simulate 50, 75 and 100 bp single end reads. For each length the number of reads will reach 30X and 10X coverage for each corresponding genome. Then Crossmapper will concatenate corresponding files, will generate genome index using `STAR` and will map all combinations of reads to the genome index. Then it will calculate the proportions of ermaps and based on that will generate plots of ermap rates depending on read lengths. Let's inspect the output files generate by Crossmapper.
 
 
 *.fastq files - fastq files produced by wgsim. The header of each file has the following format:                                           contigName_readStart_readEnd_2{nErr:nSub:nInd}_readIdx\nMate,
