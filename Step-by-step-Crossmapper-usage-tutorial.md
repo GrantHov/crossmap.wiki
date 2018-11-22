@@ -1,30 +1,40 @@
 ## Welcome to the Crossmapper wiki!
 
+
+### Introduction  
 In this tutorial we will guide the user of Crossmapper through the basic steps of the analysis starting from the software installation up to interpretation of obtained results.
 
 The workflow of Crossmapper is illustrated in the scheme below.
 
-The Crossmapper pipeline consists of three major steps (more details in the scheme below):
-1. Read simulation from two or more reference genomes/transcriptomes;
-2. Data merging and mapping of simulated reads back to concatenated reference genomes;
-3. Cross-mapping quantification and plotting.
 
 ![](https://image.ibb.co/drxKnA/crossmapper.png)
 
 
-Overall description of the main steps.
+More broad, the Crossmapper pipeline consists of three major steps:
+1. Read simulation from two or more reference genomes/transcriptomes;
+2. Data merging and mapping of simulated reads back to concatenated reference genomes;
+3. Cross-mapping quantification and plotting.
+
+
+###Overall description of the main steps
+####Read simulation
 
 Read simulation in Crossmapper is performed using `wgsim` software. With standard parameters it simulates 10 mln 2x100 bp reads under 3 minutes for the primary genome assembly of human genome GRCh38, and under 1 min for _Saccharomyces cerevisiae_ genome.
 
-Crossmapper allows the user to simulate two types of data - reads from the complete genome (DNAseq, `DNA` option) and reads from the transcriptome (RNAseq,`RNA` option). In the latter case a user should specify the gtf/gff file for the corresponding genome and Crossmapper will automatically extract the transcirptome using `gffread` utility, simulating the reads from the transcriptome. In principle, using this approach a user can simulate data from any part of the genome (e.g. 16sRNA for metagenomic studies, lncRNA annotations, etc) by feeding the Crossmapper an annotation file with regions of interest.
+Crossmapper allows the user to simulate two types of data - reads from the complete genome (DNAseq, `DNA` mode) and reads from the transcriptome (RNAseq,`RNA` mode). In the latter case a user should specify the gtf/gff files for the corresponding genomes and Crossmapper will automatically extract the transcirptome using `gffread` utility, simulating the reads from the transcriptome. In principle, using this approach a user can simulate data from any part of the genome (e.g. 16sRNA for metagenomic studies, lncRNA annotations, etc.) by feeding the Crossmapper an annotation file with regions of interest.
 
-When simulation step is finished, Crossmapper performs the merging step, which concatenates the genomes and fastq files of studied organisms together. After the merging step, Crossmapper will perform read mapping  of the concatenated fastq file to concatenated genome file. Depending on what kind of data was simulated, the software will use either BWA (with MEM algorithm) or STAR for mapping DNAseq and RNAseq data, respectively. The final output `.bam` file will contain the alignments of reads from all studies organisms mapped to the reference genomes of all organisms. 
+#### Merging and mapping the data
 
-Considering that `wgsim` keeps track of information from which genome and which exact location each read has originated, the Crossmapper is be able to calculate the rate of erroneous mappings (ermaps), i.e. the reads that originated from one genome but map to another genome/s. This step of ermap quantification is implemented in a custom python script. There could be different types of ermaps, which we will describe in more details further in our tutorial. After the ermap quantification and depending on input parameters, Crossmap will produce several plots to summarize the ermap rates and help the user to decide the optimal configuration of the experimental setup  minimizing the ermap rates.
+When simulation step is finished, Crossmapper performs the merging step, which concatenates the genomes and fastq files of studied organisms together. After the merging step, Crossmapper will perform read mapping  of the concatenated fastq file to concatenated genome file. Depending on what kind of data was simulated, the software will use either `BWA` (with `MEM` algorithm) or `STAR` for mapping DNAseq and RNAseq data, respectively. The final output `.bam` file will contain the alignments of reads from all studied organisms mapped to the reference genomes of all organisms. 
 
-Usage case.
+### Quantification and plotting
 
-There are numerous scenarios where Crossmapper can be used. For example, today dual RNAseq experiments became an important and widely used technique for studying host-pathogen or cohabitant species interactions. In dual RNAseq, RNA from both species usually is extracted in one step, thus the sample contains the mixture of RNA originating from two organisms. In this case, the experimentator solely assumes that it would be possible to separate the reads of two organisms using the mapping. However, even in case of human-salmonella interaction studies, around 1.5% of total reads could be multimapped ermpas, without taking into consideration uniquely mapped ermaps [https://link.springer.com/protocol/10.1007%2F978-1-4939-7634-8_4]. A similar or more extreme situation could happen when analyzing more closely related species, for example yeast or bacterial communities. Obviously, in this cases high rates of ermaps can bias any downstream analysis, while the experimentator would not notice it. To address the issue before doing any sequencing experiments, Crossmapper can assess the ermap rates using different combinations of sequencing parameters, allowing the researches optimize their experimental design.  
+Considering that `wgsim` keeps track of information from which genome and which exact location each read has originated, the Crossmapper is able to calculate the rate of erroneous mappings (ermaps), i.e. the reads that originated from one genome but map to another genome/s. This step of ermap quantification is implemented in a custom python script. There could be different types of ermaps, which we will describe in more details further in our tutorial. After the ermap quantification and depending on input parameters, Crossmapper will produce several plots to summarize the ermap rates and help the user to decide the optimal configuration of the experimental setup  minimizing the ermap rates.
+
+### Usage case.
+#### Rationale
+
+There are numerous scenarios where Crossmapper can be used. For example, today dual RNAseq experiments became an important and widely used technique for studying host-pathogen or cohabitant species interactions. In dual RNAseq, RNA from both species usually is extracted in one step, thus the sample contains the mixture of RNA originating from two organisms. In this case, the experimentator solely assumes that it would be possible to separate the reads of two organisms using read mapping. However, even in case of human-salmonella interaction studies, around 1.5% of total reads could be multimapped ermpas, without taking into consideration uniquely mapped ermaps [https://link.springer.com/protocol/10.1007%2F978-1-4939-7634-8_4]. A similar or more extreme situation could happen when analyzing more closely related species, for example, yeast or bacterial communities. Obviously, in this cases high rates of ermaps can bias any downstream analysis, while the experimentator would not notice it. To address the issue before doing any sequencing experiments, Crossmapper can assess the ermap rates using different combinations of sequencing parameters, allowing the researches optimize their experimental design.  
 Another situation when Crossmapper can be applied is when dealing with large sequencing project or seqeuncing facilities, where many species and samples have to be analyses. While the costs of sequencing are continuously dropping, the cost of library preparation could become a bottleneck for large projects. In this situtaion to save resource on library preparation, sequencing facility can combine the DNA or RNA samples form different species together and seqeunce them as one sample. With Crossmapper, that situtation can be assessed and the most optimal sequencing parameters can be decided in advance.
 
 
