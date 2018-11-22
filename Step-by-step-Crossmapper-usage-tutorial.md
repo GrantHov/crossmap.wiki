@@ -17,11 +17,12 @@ More broad, the Crossmapper pipeline consists of three major steps:
 
 
 ###Overall description of the main steps
+
 ####Read simulation
 
 Read simulation in Crossmapper is performed using `wgsim` software. With standard parameters it simulates 10 mln 2x100 bp reads under 3 minutes for the primary genome assembly of human genome GRCh38, and under 1 min for _Saccharomyces cerevisiae_ genome.
 
-Crossmapper allows the user to simulate two types of data - reads from the complete genome (DNAseq, `DNA` mode) and reads from the transcriptome (RNAseq,`RNA` mode). In the latter case a user should specify the gtf/gff files for the corresponding genomes and Crossmapper will automatically extract the transcirptome using `gffread` utility, simulating the reads from the transcriptome. In principle, using this approach a user can simulate data from any part of the genome (e.g. 16sRNA for metagenomic studies, lncRNA annotations, etc.) by feeding the Crossmapper an annotation file with regions of interest.
+Crossmapper allows the user to simulate two types of data - reads from the complete genome (DNAseq, `DNA` mode) and reads from the transcriptome (RNAseq,`RNA` mode). In the latter case the user should specify the gtf/gff files for the corresponding genomes and Crossmapper will automatically extract the transcirptome using `gffread` utility, simulating the reads from the transcriptome. In principle, using this approach a user can simulate data from any part of the genome (e.g. 16sRNA for metagenomic studies, lncRNA annotations, etc.) by feeding the Crossmapper an annotation file with regions of interest.
 
 #### Merging and mapping the data
 
@@ -32,14 +33,15 @@ When simulation step is finished, Crossmapper performs the merging step, which c
 Considering that `wgsim` keeps track of information from which genome and which exact location each read has originated, the Crossmapper is able to calculate the rate of erroneous mappings (ermaps), i.e. the reads that originated from one genome but map to another genome/s. This step of ermap quantification is implemented in a custom python script. There could be different types of ermaps, which we will describe in more details further in our tutorial. After the ermap quantification and depending on input parameters, Crossmapper will produce several plots to summarize the ermap rates and help the user to decide the optimal configuration of the experimental setup  minimizing the ermap rates.
 
 ### Usage case.
+
 #### Rationale
 
-There are numerous scenarios where Crossmapper can be used. For example, today dual RNAseq experiments became an important and widely used technique for studying host-pathogen or cohabitant species interactions. In dual RNAseq, RNA from both species usually is extracted in one step, thus the sample contains the mixture of RNA originating from two organisms. In this case, the experimentator solely assumes that it would be possible to separate the reads of two organisms using read mapping. However, even in case of human-salmonella interaction studies, around 1.5% of total reads could be multimapped ermpas, without taking into consideration uniquely mapped ermaps [https://link.springer.com/protocol/10.1007%2F978-1-4939-7634-8_4]. A similar or more extreme situation could happen when analyzing more closely related species, for example, yeast or bacterial communities. Obviously, in this cases high rates of ermaps can bias any downstream analysis, while the experimentator would not notice it. To address the issue before doing any sequencing experiments, Crossmapper can assess the ermap rates using different combinations of sequencing parameters, allowing the researches optimize their experimental design.  
-Another situation when Crossmapper can be applied is when dealing with large sequencing project or seqeuncing facilities, where many species and samples have to be analyses. While the costs of sequencing are continuously dropping, the cost of library preparation could become a bottleneck for large projects. In this situtaion to save resource on library preparation, sequencing facility can combine the DNA or RNA samples form different species together and seqeunce them as one sample. With Crossmapper, that situtation can be assessed and the most optimal sequencing parameters can be decided in advance.
+There are numerous scenarios where Crossmapper can be used - dual RNAseq, metagenomics, hybrid species analysis, allele-specific gene expression, etc. All these experimental setups has a common feature that the data obtained by sequencing originates from multiple species combined in one sample.  For example, today dual RNAseq experiments became an important and widely used technique for studying host-pathogen or cohabitant species interactions. In dual RNAseq, RNA from both species usually is extracted in one step, thus the sample contains the mixture of RNA originating from two organisms. In this case, the experimentator solely assumes that it would be possible to separate the reads of two organisms using read mapping. However, even in case of human-salmonella interaction studies, around 1.5% of total reads could be multimapped ermaps, without taking into account uniquely mapped ermaps [Westermann and Vogel, 2018]. A similar or more extreme situation could happen when analyzing more closely related species, for example, yeast or bacterial communities. Obviously, in this cases high rates of ermaps can bias any downstream analysis, while the experimentator would not notice it. To address the issue before doing any sequencing experiments, Crossmapper can assess the ermap rates using different combinations of sequencing parameters, allowing the researches optimize their experimental design.  
+Another situation when Crossmapper can be applied is when dealing with large sequencing project or sequencing facilities, where many species and samples have to be analyzed. While the costs of sequencing are continuously dropping, the cost of library preparation could become a bottleneck for large projects. In this situation to save resources on library preparation, sequencing facility can combine the DNA or RNA samples from different species together and sequence them as one sample. With Crossmapper, that situation can be assessed and the most optimal sequencing parameters can be decided in advance.
 
+#### Software installation
 
-
-Installation of the Crossmapper can be achieved by using Anaconda environment manager. The user is only required to have Anaconda installed (see the manual for Anaconda or Miniconda installation steps), which will efficiently manage all dependencies required for Crossmapper. Our pipeline is available as a command-line tool for Linux and MacOS operating systems. Crossmapper is written in python 3.6, hence we highly recommend our users to run it in a separate environment with python 3.6 or later to avoid potential syntax conflicts with previous python versions.
+Installation of the Crossmapper can be achieved by using Anaconda environment manager. The user is only required to have Anaconda installed (see the manual for [Anaconda or Miniconda](https://conda.io/docs/user-guide/install/linux.html) installation steps), which will efficiently manage all dependencies required for Crossmapper. Our pipeline is available as a command-line tool for Linux and MacOS operating systems. Crossmapper is written in python 3.6, hence we highly recommend our users to run it in a separate environment with python 3.6 or later to avoid potential syntax conflicts with previous python versions.
 
 Once Anaconda is set up, the user can install Crossmapper simply by:
 
@@ -62,24 +64,28 @@ To check if the installation was successful, simply type
 which should print the help page of the package.
 
 
+#### Analyzed data
+
 For this tutorial we will use an example of ....
 
 
 `crossmaper.py RNA -a genome1.fasta genome2.fasta -g anot1.gff anot2.gff -r 0.01 -C 30 10 -rlen 50,75,100 -rlay SE -o out_dir -t 8 -max_mismatch 5`
 
-First we will describe in details of the options used in the command above, then will describe output files and plots generated by Crossmapper.
+First we will describe in details the options used in the command above, then will describe output files and plots generated by Crossmapper.
+
+#### Description of command-line options
 
 As stated above, Crossmapper can simulate two types of data - DNA and RNA, and in this example we will simulate reads from transcriptomes.
 
-RNA - simulate reads from transcriptome.
+`RNA` - simulate reads from transcriptome.
 
--a - list the reference genomes separated by whitespaces. In our case we use two genomes, but Crossmapper can handle any number of input reference genomes.
+`-a` - list the reference genomes separated by whitespaces. In our case we use two genomes, but Crossmapper can handle any number of input reference genomes.
 
--g - list the corresponding annotation files in gtf or gff formats separated by whitespaces. If RNA option is used, -g is a required argument. Note, that the listing order of reference genomes and annotations must be the same. By default, gff format will be converted to gtf using `gffred` utility.
+`-g` - list the corresponding annotation files in gtf or gff formats separated by whitespaces. If RNA option is used, `-g` is a required argument. Note, that the listing order of reference genomes and annotations must be the same. By default, gff format will be converted to gtf using `gffred` utility.
 
--r - mutation rate. This float number is a mutation rate based on which `wgsim` simulator adds variation to the reads.
+`-r` - mutation rate. This float number is a mutation rate based on which `wgsim` simulator adds variation to the reads. The user can use higher numbers if there is a prior knowledge that the reference genome and the sequenced data are not very similar, i.e. a different strain from the reference genome. 
 
--C - coverage. `Wgsim` simulator is allows to specify the number of reads to simulate from the reference with -N option. In Crossmapper, alongside with -N (not used here), we have implemented -C option, which stands for coverage. Using this option `wgsim` will simulate enough number of reads to reach the specified genome/transcriptome coverage. Note that -N and -C options are mutually exclusive since they can be derived from each other. Please use the help page of Crossmapper to see how the coverage is calculated. Whitespace separated list of coverages will correspond to the list of reference genomes.
+`-C` - coverage. `Wgsim` simulator allows to specify the number of reads to simulate from the reference with `-N` option. In Crossmapper, alongside with -N (not used here), we have implemented -C option, which stands for coverage. Using this option `wgsim` will simulate enough number of reads to reach the specified genome/transcriptome coverage. Note that -N and -C options are mutually exclusive since they can be derived from each other. Please use the help page of Crossmapper to see how the coverage is calculated. Whitespace separated list of coverages will correspond to the list of reference genomes.
 
 -rlen - read length to simulate. Using -rlen option a user can specify which length of the reads has to be simulated. This is one of the key options in Crossmapper since it allows to simulate several different read lengths in one software run and then compare how the rate of ermaps changes based on it. In this case, we will perform the whole analysis using three different read lengths - 50, 75 and 100. Note, that in this case the values have to be separate by coma. Also note that we have limited the possible read lengths to the ones available for Illumina machines to make the workflow more realistic. The list of possible read lengths is available in the Crossmapper help page.
 
