@@ -138,3 +138,8 @@ Hence, the category of Incorrectly mapped reads is subdivided into uniquely cros
 After this table, the report file provides species matrices of statistics for three mapping categories: Uniquely crossmapped reads, Multi-crossmapped reads and Total Crossmapped reads. The column and row names of matrices correspond to names of genome files. 
 
 Since the mapping statistics in a report file are calculated for all read length and layout configurations, it allows the Crossmapper to produce informative plots to visualize and summarize the results.
+
+
+#### References
+
+Westermann, A. J., & Vogel, J. (2018). Host-Pathogen Transcriptomics by Dual RNA-Seq. In Bacterial Regulatory RNA (pp. 59-75). Humana Press, New York, NY.
