@@ -7,7 +7,7 @@ In this tutorial we will guide the user of Crossmapper through the main steps of
 The workflow of Crossmapper is illustrated in the scheme below.
 
 
-![](https://image.ibb.co/dv2qxA/crossmapper-1.png)
+![](https://i.ibb.co/0YscNBz/crossmapper-1.png)
 
 
 More broadly, the Crossmapper pipeline consists of three major steps:
