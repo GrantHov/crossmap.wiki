@@ -134,7 +134,7 @@ On the other hand, for the read simulation and mapping steps Crossmapper also ge
 
 #### Report files and plots
 
-The major file produced by Crossmapper is called `report.html`, which can be opened in any internet browser. The report file contains several highly interactive and intuitive plots and tables allowing the user to inspect different mapping rates.
+The major file produced by Crossmapper is `report.html`, which can be opened in any internet browser. The report file contains several highly interactive and intuitive plots and tables allowing the user to inspect different mapping rates.
 The first graph is a line plot that shows the total number cross-mapped reads per read length. This plot shows mapping statistics for the following ermap categories:
 For each single- and paired-end reads it shows 
 1. uniquely crossmapped reads (reads originated on one genome but uniquely mapped to other genomes);
@@ -142,6 +142,16 @@ For each single- and paired-end reads it shows
 3. total crossmapped reads (sum of two previous).
 
 Hovering the mouse over the line plot will show the details for each ermaping category. Additionally, by clicking on the legend of the plot on the left, the user can hide/show ermap categories.
+
+The second graph is a bar plot showing to the distribution of total cross-mapped reads per species, i.e. to which genomes reads of a given species are mapped. If `-gb` option is specified, this graph will be grouped by species, otherwise individual plots will be displayed. As the previous plot, this graph is interactive - user can click on read lenghts to show/hide specific configurations, or can click on the specific barplot which will show the distribution of ermaps across species for that particular read length.
+
+By default both graphs show read counts, but users can change them to percentages of total reads simply by clicking the switch on top-right corner of the report.
+Moreover, users can download both graphs in different formats, including png, jpeg, pdf, etc or in the form of tables.
+
+The plots are followed by tables with detailed mapping statistics for each read length and layout. There are three tables for each configuration.
+The first table show the overall mapping statistics, which includes total number of reads, uniquely mapped reads, unmapped reads, etc.
+
+The second table summarizes mapping rates for each species. This table has information about different categories of reads, i.e. correctly mapped read (originated and mapped to the same species), incorrectly mapped reads (originated on one species but mapped to others), correct multimapped, correct uniquely mapped, etc. Noteworthy, that by pointing the mouse on the category, the user can see the description of that category
 
 
  It has a following structure:
