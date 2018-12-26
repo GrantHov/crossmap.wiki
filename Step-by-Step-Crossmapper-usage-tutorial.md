@@ -68,7 +68,7 @@ which should print the help page of the package.
 
 #### Analyzed data
 
-For this tutorial we will use an example of ....
+For this tutorial we will use an examples of Crossmapper usage. The first example will address allele-specific expression using RNA-Seq in human fungal pathogen Candida albicans. The genome of C. albicans is phased, i.e. both  parental haplotypes are available, and thus allele-specific expression can be assessed by mapping RNA-Seq reads to diploid genome, which as a rule produces a substantial amount of multimapped reads. Here we will demonstrate how Crossmapper can help to design a sequencing setup which will minimize the multi-mapping rates.  REference genomes and annotations are available at link ...
 
 
 `crossmaper.py RNA -a genome1.fasta genome2.fasta -g anot1.gff anot2.gff -r 0.01 -C 30 10 -rlen 50,75,100 -rlay SE -o out_dir -t 8 -max_mismatch 5`
@@ -83,9 +83,9 @@ As stated above, Crossmapper can simulate two types of data - DNA and RNA, and i
 
 `-a` - list the reference genomes separated by whitespaces. In our case we use two genomes, but Crossmapper can handle any number of input reference genomes.
 
-`-g` - list the corresponding annotation files in gtf or gff formats separated by whitespaces. If RNA option is used, `-g` is a required argument. Note, that the listing order of reference genomes and annotations must be the same. By default, gff format will be converted to gtf using `gffred` utility.
+`-g` - list the corresponding annotation files in gtf or gff formats separated by whitespaces. If RNA option is used, `-g` is a required argument. Note, that the listing order of reference genomes and annotations must be the same. By default, gff format will be converted to gtf using `gffread` utility.
 
-`-r` - mutation rate. This float number is a mutation rate based on which `wgsim` simulator adds variation to the reads. The user can use higher numbers if there is a prior knowledge that the reference genome and the sequenced data are not very similar, i.e. a different strain from the reference genome. 
+`-r` - mutation rate. This float number is a mutation rate based on which `wgsim` simulator adds variation to the reads. The user can use higher numbers if there is a prior knowledge that the reference genome and the sequenced data are not very similar, e.g. a different strain from the reference genome. 
 
 `-C` - coverage. `Wgsim` simulator allows to specify the number of reads to simulate from the reference with `-N` option. In Crossmapper, alongside with `-N` (not used here), we have implemented `-C` option, which stands for coverage. Using this option `wgsim` will simulate enough number of reads to reach the specified genome/transcriptome coverage. Note that `-N` and `-C` are mutually exclusive since they can be derived from each other. Please use the help page of Crossmapper to see how the coverage is calculated. Whitespace separated list of coverages will correspond to the list of reference genomes.
 
@@ -102,7 +102,7 @@ As stated above, Crossmapper can simulate two types of data - DNA and RNA, and i
 
 ### Output files
 
-Running the above mentioned command will extract the transcriptomes from genomes, simulate 50, 75 and 100 bp single end reads. For each length the number of reads will reach 30X and 10X coverage for each corresponding genome. Then Crossmapper will concatenate corresponding files, will generate genome index using `STAR` and will map all combinations of reads to the genome index. Then it will calculate the proportions of ermaps and based on that will generate plots of ermap rates depending on read lengths. Let's inspect the output files generate by Crossmapper.
+Running the above mentioned command will extract the transcriptomes from genomes, simulate 50, 75 and 100 bp single and paired end reads. For each length the number of reads will reach 30X and 10X coverage for each corresponding genome. Then Crossmapper will concatenate corresponding files, will generate genome index using `STAR` and will map all combinations of reads to the genome index. Then it will calculate the proportions of ermaps and based on that will generate plots of ermap rates depending on read lengths. Let's inspect the output files generate by Crossmapper.
 
 
 `*.fastq` files - fastq files produced by wgsim. The header of each file has the following format:                                           contigName_readStart_readEnd_2{nErr:nSub:nInd}_readIdx\nMate,
@@ -134,7 +134,14 @@ On the other hand, for the read simulation and mapping steps Crossmapper also ge
 
 #### Report files and plots
 
-The major file produced by Crossmapper is called `report.txt`. It has a following structure:
+The major file produced by Crossmapper is called `report.html`, which can be opened in any internet browser. The report file contains several highly interactive and intuitive plots and tables allowing the user to inspect different mapping rates.
+The first graph is a line plot that shows the total number cross-mapped reads per read length. This plot shows mapping statistics for the following ermap categories:
+For each single- and paired and reads it shows uniquely crossmapped reads (read originated on one genome but uniquelly mapped to another genome), multi-crossmapped reads (reads originated on one genome but mulitmapped on the source and other genomes) and total crossmapped reads (sum of two previous).
+
+Hovering the mouse above the line plot will show the details for each sequencing configuration. Additionally, by clicking on the legend of the plot on the left, the user can hide/show ermap categories.
+
+
+ It has a following structure:
 for each read length and layout it contains the summary statistics of read mapping and ermap quantification.
 First, it lists the number of Total reads, Uniquely mapped reads, Multimapped reads and Unmapped reads. In this report each read of a pair is counted as one read.
 
