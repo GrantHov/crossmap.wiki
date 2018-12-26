@@ -158,22 +158,15 @@ Correctly mapped reads refer to reads that originate and map on the same genome 
 Incorrectly mapped reads are those that originate on one species, but map to another either in a unique or multimapped manner. In other words, incorrectly mapped read has at least one alignment in a different species.
 Hence, the category of Incorrectly mapped reads is subdivided into uniquely crossmapped and multi-crossmapped reads, and the latter is further subdivided into multimapped only to other species and multimapped to the source and other species.
 
-Noteworthy, that by pointing the mouse on each category, the user can see the description its description.
+Noteworthy, that by pointing the mouse on each category, the user can see the its description.
+
+The final third table represents the detailed breakdown of three categories of ermapped reads (unique ermaps, multi ermaps and total ermaps) per species, and in fact represent a data matrix. By hovering the mouse over the ermap rate of interest, the user can additionally see the what percentage of total mapped reads of the species that particular ermap rate represents.
+
+As in the case of graphs, these tables also can be switched to show either percentages or raw read count.
 
 
+Alongside with `report.html` file, Crossmapper provides the information of tables in the form of text file (`report.txt`) in case when users need to analyses the data programmatically.
 
-
- correctly mapped read (originated and mapped to the same species), incorrectly mapped reads (originated on one species but mapped to others), correct multimapped, correct uniquely mapped, etc. 
-
-
- It has a following structure:
-for each read length and layout it contains the summary statistics of read mapping and ermap quantification.
-First, it lists the number of Total reads, Uniquely mapped reads, Multimapped reads and Unmapped reads. In this report each read of a pair is counted as one read.
-
-Then the `report.txt` file provides a table of read mapping statistics for each input species. The table is divided into two sections - Correctly and Incorrectly mapped reads. 
-After this table, the report file provides species matrices of statistics for three mapping categories: Uniquely crossmapped reads, Multi-crossmapped reads and Total Crossmapped reads. The column and row names of matrices correspond to names of genome files. 
-
-Since the mapping statistics in a report file are calculated for all read length and layout configurations, it allows the Crossmapper to produce informative plots to visualize and summarize the results.
 
 
 #### References
