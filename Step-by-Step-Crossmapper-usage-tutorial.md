@@ -200,7 +200,7 @@ The following Crossmapper command will be used:
 
 `crossmapper DNA -t 8 -gb -rlay both -g Homo_sapiens.GRCh38.dna.primary_assembly.fa Mus_musculus.GRCm38.dna.primary_assembly.fa Drosophila_melanogaster.BDGP6.dna.toplevel.fa Caenorhabditis_elegans.WBcel235.dna.toplevel.fa -gn human mouse fly nematode -N 2500000 2500000 2500000 2500000 -rlen 50,75,100,125,150 -r 0.01`
 
-The [results of Crossampper](https://www.dropbox.com/s/brzft8s2m2htyhl/report_4_sp.html?dl=0) show that crossmapping rate between 4 species is generally very low with the highest observed between human reads and mouse genome (0.64%). On the other hand, using paired-end sequencing even with 50 bp reads almost entirely eliminates crossmapping, demonstrating that 4 abovementioned species can be successfully sequenced as one sample almost without crossmapping bias. 
+The [results of Crossmapper](https://www.dropbox.com/s/brzft8s2m2htyhl/report_4_sp.html?dl=0) show that crossmapping rate between 4 species is generally very low with the highest observed between human reads and mouse genome (0.64%). On the other hand, using paired-end sequencing even with 50 bp reads almost entirely eliminates crossmapping, demonstrating that 4 abovementioned species can be successfully sequenced as one sample almost without crossmapping bias. 
 #### References
 
 Westermann, A. J., & Vogel, J. (2018). Host-Pathogen Transcriptomics by Dual RNA-Seq. In Bacterial Regulatory RNA (pp. 59-75). Humana Press, New York, NY.
