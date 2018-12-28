@@ -68,7 +68,9 @@ which should print the help page of the package.
 
 #### Analyzed data
 
-For this tutorial we will use an examples of Crossmapper usage. The first example will address allele-specific expression using RNA-Seq in human fungal pathogen Candida albicans. The genome of C. albicans is phased, i.e. both  parental haplotypes are available, and thus allele-specific expression can be assessed by mapping RNA-Seq reads to diploid genome, which as a rule produces a substantial amount of multimapped reads. Here we will demonstrate how Crossmapper can help to design a sequencing setup which will minimize the multi-mapping rates.  Reference genomes and annotations are available [through the link](https://www.dropbox.com/s/t9wxaajakcyguco/CALB_fasta_and_gff.zip?dl=0).
+For this tutorial we will use several examples of Crossmapper usage.
+
+The first example will address allele-specific expression using RNA-Seq in human fungal pathogen Candida albicans. The genome of C. albicans is phased, i.e. both  parental haplotypes are available, and thus allele-specific expression can be assessed by mapping RNA-Seq reads to diploid genome, which as a rule produces a substantial amount of multimapped reads. Here we will demonstrate how Crossmapper can help to design a sequencing setup which will minimize the multi-mapping rates.  Reference genomes and annotations are available [through the link](https://www.dropbox.com/s/t9wxaajakcyguco/CALB_fasta_and_gff.zip?dl=0).
 
 
 `crossmapper RNA -g C_alb_A.fasta C_alb_B.fasta -a C_alb_A.gff C_alb_B.gff -gn A_hapl B_hapl -r 0.01 -gb -N 10000000 10000000 -rlen 50,75,100,125,150 -rlay both -o output_folder -t 10 -max_mismatch 5`
@@ -123,7 +125,6 @@ In `output_folder` there are several files:
 `concat.fasta` and `concat.gtf` - concatenated genomes and annotation files.
 
 
-
 In `wgsim_output` folder there are 
 
 `*.fastq` files - fastq files produced by wgsim. The header of each file has the following format:                                           contigName_readStart_readEnd_2{nErr:nSub:nInd}_readIdx\nMate,
@@ -151,7 +152,7 @@ On the other hand, for the read simulation and mapping steps Crossmapper also ge
 
 #### Report files and plots
 
-The major file produced by Crossmapper is `report.html`, which can be opened in any internet browser. The report file contains several highly interactive and intuitive plots and tables allowing the user to inspect different mapping rates.
+The major file produced by Crossmapper is [report.html](https://www.dropbox.com/s/4ethr0scuyrme3p/CALB_A_vs_B_5_mism.html?dl=0), which can be opened in any internet browser. The report file contains several highly interactive and intuitive plots and tables allowing the user to inspect different mapping rates.
 The first graph is a line plot that shows the total number cross-mapped reads per read length. This plot shows mapping statistics for the following ermap categories:
 For each single- and paired-end reads it shows 
 1. uniquely crossmapped reads (reads originated on one genome but uniquely mapped to other genomes);
@@ -160,29 +161,30 @@ For each single- and paired-end reads it shows
 
 Hovering the mouse over the line plot will show the details for each ermaping category. Additionally, by clicking on the legend of the plot on the left, the user can hide/show ermap categories.
 
-The second graph is a bar plot showing to the distribution of total cross-mapped reads per species, i.e. to which genomes reads of a given species are mapped. If `-gb` option is specified, this graph will be grouped by species, otherwise individual plots will be displayed. As the previous plot, this graph is interactive - user can click on read lenghts to show/hide specific configurations, or can click on the specific barplot which will show the distribution of ermaps across species for that particular read length.
+The second graph is a bar plot showing the distribution of total cross-mapped reads per species, i.e. to which genomes reads of a given species are mapped. If `-gb` option is specified, this graph will be grouped by species, otherwise individual plots will be displayed. As the previous plot, this graph is interactive - user can click on read lengths to show/hide specific configurations, or can click on the specific barplot which will show the distribution of ermaps across species for that particular read length.
 
 By default both graphs show read counts, but users can change them to percentages of total reads simply by clicking the switch on top-right corner of the report.
 Moreover, users can download both graphs in different formats, including png, jpeg, pdf, etc or in the form of tables.
 
 The plots are followed by tables with detailed mapping statistics for each read length and layout. There are three tables for each configuration.
-The first table show the overall mapping statistics, which includes total number of reads, uniquely mapped reads, unmapped reads, etc.
+
+The first table show the overall mapping statistics, i.e. number of reads, uniquely mapped reads, unmapped reads, etc.
 
 The second table summarizes mapping rates for each species. This table has information about different categories of reads. Two main categories are Correctly and Incorrectly mapped reads.
 
-Correctly mapped reads refer to reads that originate and map on the same genome regardless of their mapping position, e.g. even if the read has originated on chromosome 1 but mapped to chromosome 2 of the same species, it is counted as correctly mapped. Correctly mapped reads are subdivided into uniquely mapped and multimapped.
+Correctly mapped reads refer to the reads that originate and map on the same genome regardless of their mapping position, e.g. even if the read has originated on chromosome 1 but mapped to chromosome 2 of the same species, it is counted as correctly mapped. Correctly mapped reads are subdivided into uniquely mapped and multimapped.
 
 Incorrectly mapped reads are those that originate on one species, but map to another either in a unique or multimapped manner. In other words, incorrectly mapped read has at least one alignment in a different species.
 Hence, the category of Incorrectly mapped reads is subdivided into uniquely crossmapped and multi-crossmapped reads, and the latter is further subdivided into multimapped only to other species and multimapped to the source and other species.
 
 Noteworthy, that by pointing the mouse on each category, the user can see the its description.
 
-The final third table represents the detailed breakdown of three categories of ermapped reads (unique ermaps, multi ermaps and total ermaps) per species, and in fact represent a data matrix. By hovering the mouse over the ermap rate of interest, the user can additionally see the what percentage of total mapped reads of the species that particular ermap rate represents.
+The final third table represents a detailed breakdown of three categories of ermapped reads (unique ermaps, multi ermaps and total ermaps) per species, and in fact represents a data matrix. By hovering the mouse over the ermap rate of interest, the user can additionally see the percentage of total mapped reads of the species that particular ermap rate represents.
 
 As in the case of graphs, these tables also can be switched to show either percentages or raw read count.
 
 
-Alongside with `report.html` file, Crossmapper provides the information of tables in the form of text file (`report.txt`) in case when users need to analyses the data programmatically.
+Alongside with `report.html` file, Crossmapper provides the information of tables in the form of a text file (`report.txt`) in case if users need to analyze the data programmatically.
 
 
 
