@@ -70,6 +70,8 @@ which should print the help page of the package.
 
 For this tutorial we will use several examples of Crossmapper usage.
 
+##### Example 1
+
 The first example will address allele-specific expression using RNA-Seq in human fungal pathogen Candida albicans. The genome of C. albicans is phased, i.e. both  parental haplotypes are available, and thus allele-specific expression can be assessed by mapping RNA-Seq reads to diploid genome, which as a rule produces a substantial amount of multimapped reads. Here we will demonstrate how Crossmapper can help to design a sequencing setup which will minimize the multi-mapping rates.  Reference genomes and annotations are available [through the link](https://www.dropbox.com/s/t9wxaajakcyguco/CALB_fasta_and_gff.zip?dl=0).
 
 
@@ -87,7 +89,7 @@ As stated above, Crossmapper can simulate two types of data - DNA and RNA, and i
 
 `-a` - list the corresponding annotation files in gtf or gff formats separated by whitespaces. If RNA option is used, `-a` is a required argument. Note, that the listing order of reference genomes and annotations must be the same. By default, gff format will be converted to gtf using `gffread` utility.
 
-`-gn` - this option stands for --genome_names, which will appear in the report file. If this option is ommited, basenames of genome files will appear in the report.
+`-gn` - this option stands for --genome_names, which will appear in the report file. If this option is omitted, basenames of genome files will appear in the report.
 
 `-r` - mutation rate. This float number is a mutation rate based on which `wgsim` simulator adds variation to the reads. The user can use higher numbers if there is a prior knowledge that the reference genome and the sequenced data are not very similar, e.g. a different strain from the reference genome.
 
@@ -186,8 +188,19 @@ As in the case of graphs, these tables also can be switched to show either perce
 
 Alongside with `report.html` file, Crossmapper provides the information of tables in the form of a text file (`report.txt`) in case if users need to analyze the data programmatically.
 
+Coming back to the example of C. albicans, we can observe in the report file, than indeed mapping to the diploid genome produces a significant amount of reads that map equally well to both haplotypes. However, with Crossmapper it is possible to quantitatively assess this bias. In case of single end 50 bp reads, cross-multimapped reads constitute ~87% of alignment, while paired-end layout and longer reads (i.e. 150bp) can significantly reduce this number to 58%. Based on these results, researchers can decide which sequencing configuration will be more suitable for addressing a particular biological question. 
 
+##### Example 2
 
+In the second example of Crossmapper usage we will show how to optimize resourced/sequencing costs by pooling the genetic material of several species together and then separating the reads by mapping strategy. This procedure can be done to save resources on library preparation, since the its costs can be substantial for large projects. Here, we will analyze the data of the 4 most sequenced organisms, namely human, mouse, fruit fly and nematode and see if these 4 species can be sequenced as one sample without interfering with each other in downstream analysis.
+
+All reference genomes for [human](ftp://ftp.ensembl.org/pub/release-94/fasta/homo_sapiens/dna/Homo_sapiens.GRCh38.dna.primary_assembly.fa.gz), [mouse](ftp://ftp.ensembl.org/pub/release-94/fasta/mus_musculus/dna/Mus_musculus.GRCm38.dna.primary_assembly.fa.gz), [fly](ftp://ftp.ensembl.org/pub/release-94/fasta/drosophila_melanogaster/dna/Drosophila_melanogaster.BDGP6.dna.toplevel.fa.gz) and [nematode](ftp://ftp.ensembl.org/pub/release-94/fasta/caenorhabditis_elegans/dna/Caenorhabditis_elegans.WBcel235.dna.toplevel.fa.gz) Ensemble database. 
+
+The following Crossmapper command will be used:
+
+`crossmapper DNA -t 8 -gb -rlay both -g Homo_sapiens.GRCh38.dna.primary_assembly.fa Mus_musculus.GRCm38.dna.primary_assembly.fa Drosophila_melanogaster.BDGP6.dna.toplevel.fa Caenorhabditis_elegans.WBcel235.dna.toplevel.fa -gn human mouse fly nematode -N 2500000 2500000 2500000 2500000 -rlen 50,75,100,125,150 -r 0.01`
+
+The [results of Crossampper](https://www.dropbox.com/s/brzft8s2m2htyhl/report_4_sp.html?dl=0) show that crossmapping rate between 4 species is generally very low with the highest observed between human reads and mouse genome (0.64%). On the other hand, using paired-end sequencing even with 50 bp reads almost entirely eliminates crossmapping, demonstrating that 4 abovementioned species can be successfully sequenced as one sample almost without crossmapping bias. 
 #### References
 
 Westermann, A. J., & Vogel, J. (2018). Host-Pathogen Transcriptomics by Dual RNA-Seq. In Bacterial Regulatory RNA (pp. 59-75). Humana Press, New York, NY.
