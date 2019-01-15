@@ -154,7 +154,7 @@ On the other hand, for the read simulation and mapping steps Crossmapper also ge
 
 #### Report files and plots
 
-The major file produced by Crossmapper is [report.html](https://www.dropbox.com/s/4ethr0scuyrme3p/CALB_A_vs_B_5_mism.html?dl=0), which can be opened in any internet browser. The report file contains several highly interactive and intuitive plots and tables allowing the user to inspect different mapping rates.
+The major file produced by Crossmapper is [report.html](https://www.dropbox.com/s/4ethr0scuyrme3p/CALB_A_vs_B_5_mism.html?dl=0) (please download to display properly), which can be opened in any internet browser. The report file contains several highly interactive and intuitive plots and tables allowing the user to inspect different mapping rates.
 The first graph is a line plot that shows the total number cross-mapped reads per read length. This plot shows mapping statistics for the following ermap categories:
 For each single- and paired-end reads it shows 
 1. uniquely crossmapped reads (reads originated on one genome but uniquely mapped to other genomes);
