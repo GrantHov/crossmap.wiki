@@ -193,13 +193,13 @@ Coming back to the example of C. albicans, we can observe in the report file, th
 ##### Example 2
 In this example we show the usage of Crossmapper in planning host-pathogen interaction study. We will design the optimal sequencing experiment for dual RNA-Seq analysis of human cells interacting with pathogenic fungus Candida glabrata. The reference genome and annotations for human and fungus were downloaded from [Ensemble](ftp://ftp.ensembl.org/pub/release-94) and [Candida Genome Database](http://www.candidagenome.org/DownloadContents.shtml), respectively. 
 
-`crossmapper RNA -g C_glabrata_CBS138_current_chromosomes.fasta Homo_sapiens.GRCh38.dna.primary_assembly.fa -a C_glabrata_CBS138_current_features.gff Homo_sapiens.GRCh38.94.gtf -gn yeast human -rlay both -rlen 50,75,100,125 -gb -t 10 -N 1000000 1000000`
+`crossmapper -g C_glabrata_CBS138_current_chromosomes.fasta Homo_sapiens.GRCh38.dna.primary_assembly.fa -a C_glabrata_CBS138_current_features.gff Homo_sapiens.GRCh38.94.gtf -gn yeast human -rlay both -rlen 50,75,100,125 -N 30000000 10000000 -r 0.03 -R 0.03 -gb -t 10`
         
 The results demonstrate ...(check after gtf parsing fix)
 
 ##### Example 3
 
-In the third example of Crossmapper usage we will show how to optimize resourced/sequencing costs by pooling the genetic material of several species together and then separating the reads by mapping strategy. This procedure can be done to save resources on library preparation, since the its costs can be substantial for large projects. Here, we will analyze the data of the 4 most sequenced organisms, namely human, mouse, fruit fly and nematode and see if these 4 species can be sequenced as one sample without interfering with each other in downstream analysis.
+In the third example of Crossmapper usage we will show how to optimize resources/sequencing costs by pooling the genetic material of several species together and then separating the reads by mapping strategy. This procedure can be done to save resources on library preparation, since its costs can be substantial for large projects. Here, we will analyze the data of the 4 most frequently sequenced organisms, namely human, mouse, fruit fly and nematode and see if these 4 species can be sequenced as one sample without interfering with each other in downstream analysis.
 
 All reference genomes for [human](ftp://ftp.ensembl.org/pub/release-94/fasta/homo_sapiens/dna/Homo_sapiens.GRCh38.dna.primary_assembly.fa.gz), [mouse](ftp://ftp.ensembl.org/pub/release-94/fasta/mus_musculus/dna/Mus_musculus.GRCm38.dna.primary_assembly.fa.gz), [fly](ftp://ftp.ensembl.org/pub/release-94/fasta/drosophila_melanogaster/dna/Drosophila_melanogaster.BDGP6.dna.toplevel.fa.gz) and [nematode](ftp://ftp.ensembl.org/pub/release-94/fasta/caenorhabditis_elegans/dna/Caenorhabditis_elegans.WBcel235.dna.toplevel.fa.gz) Ensemble database. 
 
