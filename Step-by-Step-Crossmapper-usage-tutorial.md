@@ -195,7 +195,7 @@ In this example we show the usage of Crossmapper in planning host-pathogen inter
 
 `crossmapper -g C_glabrata_CBS138_current_chromosomes.fasta Homo_sapiens.GRCh38.dna.primary_assembly.fa -a C_glabrata_CBS138_current_features.gff Homo_sapiens.GRCh38.94.gtf -gn yeast human -rlay both -rlen 50,75,100,125 -N 30000000 10000000 -r 0.03 -R 0.03 -gb -t 10`
         
-The results demonstrate ...(check after gtf parsing fix)
+The [results](https://www.dropbox.com/s/gboznk8iuwdp8bn/report_human_cglab.html?dl=0) demonstrate that there is a negligible amount of crossmapping between the two species, thus dual RNA-Seq analysis with these two species will not suffer from poor read separation.
 
 ##### Example 3
 
